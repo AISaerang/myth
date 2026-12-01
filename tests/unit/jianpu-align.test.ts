@@ -51,6 +51,13 @@ describe("notation normalization and diagnostics", () => {
 });
 
 describe("not angka column alignment", () => {
+  it("keeps octave dots small and accidentals thin and translucent", () => {
+    const css = readFileSync("src/app/globals.css", "utf8");
+    expect(css).toContain("width: 0.18em");
+    expect(css).toContain("width: max(1px, 0.08em)");
+    expect(css).toContain("color-mix(in srgb, currentColor 50%, transparent)");
+  });
+
   it("keeps C over 1' and G over the same gap as the editor after the octave mark collapses", () => {
     const { pro, aligned } = alignEditor(INTRO_EDITOR);
     expect(pro).toBe("[C]1' 2[G] 3 4 5");

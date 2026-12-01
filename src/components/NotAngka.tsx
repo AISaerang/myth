@@ -157,8 +157,8 @@ export function CssNote({ note }: { note: JianpuNote }) {
           <span
             data-octave={up ? "up" : "down"}
             data-octave-marks={marks}
-            className={`absolute left-1/2 flex -translate-x-1/2 flex-col items-center gap-px ${
-              up ? "bottom-full mb-px" : "jianpu-octave-down top-full mt-px"
+            className={`absolute left-1/2 flex -translate-x-1/2 flex-col items-center [gap:0.08em] ${
+              up ? "bottom-full [margin-bottom:0.12em]" : "jianpu-octave-down top-full [margin-top:0.12em]"
             }`}
           >
             {Array.from({ length: marks }, (_, index) => (
@@ -166,7 +166,7 @@ export function CssNote({ note }: { note: JianpuNote }) {
             ))}
           </span>
         ) : null}
-        {note.solfege}
+        <span className="relative z-[2]">{note.solfege}</span>
         {note.accidental !== 0 ? (
           <span
             data-accidental={note.accidental === 1 ? "sharp" : "flat"}
