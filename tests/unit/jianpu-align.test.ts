@@ -51,11 +51,13 @@ describe("notation normalization and diagnostics", () => {
 });
 
 describe("not angka column alignment", () => {
-  it("keeps octave dots small and accidentals thin and translucent", () => {
+  it("keeps octave dots small and accidentals diagonal, readable, and translucent", () => {
     const css = readFileSync("src/app/globals.css", "utf8");
     expect(css).toContain("width: 0.18em");
-    expect(css).toContain("width: max(1px, 0.08em)");
-    expect(css).toContain("color-mix(in srgb, currentColor 50%, transparent)");
+    expect(css).toContain("inset: -5% 0;");
+    expect(css).toContain("color-mix(in srgb, currentColor 60%, transparent)");
+    expect(css).toContain("transparent 40%");
+    expect(css).toContain("55%");
   });
 
   it("keeps C over 1' and G over the same gap as the editor after the octave mark collapses", () => {

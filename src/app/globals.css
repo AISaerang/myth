@@ -419,27 +419,25 @@ body {
 /* Pita warna tegak lurus arah gradien. "to bottom right" menembus angka sebagai / (naik ke kanan). */
 .jianpu-accidental {
   position: absolute;
-  inset: -5% auto -5% 50%;
-  width: max(1px, 0.08em);
+  inset: -5% 0;
   z-index: 1;
-  transform: translateX(-50%);
   pointer-events: none;
   background: linear-gradient(
     to bottom right,
-    transparent 44%,
-    color-mix(in srgb, currentColor 50%, transparent) 48%,
-    color-mix(in srgb, currentColor 50%, transparent) 52%,
-    transparent 56%
+    transparent 40%,
+    color-mix(in srgb, currentColor 60%, transparent) 45%,
+    color-mix(in srgb, currentColor 60%, transparent) 55%,
+    transparent 60%
   );
 }
 
 .jianpu-accidental[data-accidental="flat"] {
   background: linear-gradient(
     to bottom left,
-    transparent 44%,
-    color-mix(in srgb, currentColor 50%, transparent) 48%,
-    color-mix(in srgb, currentColor 50%, transparent) 52%,
-    transparent 56%
+    transparent 40%,
+    color-mix(in srgb, currentColor 60%, transparent) 45%,
+    color-mix(in srgb, currentColor 60%, transparent) 55%,
+    transparent 60%
   );
 }
 
