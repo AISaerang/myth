@@ -487,46 +487,81 @@ export function ChordViewer({
       <div
         role="toolbar"
         aria-label="Kontrol chart"
-        className="flex items-center gap-2 overflow-x-auto px-2 py-1.5"
+        className="flex items-center gap-2 px-2 py-1.5"
       >
-        <div className="flex shrink-0 gap-1" role="group" aria-label="Mode tampil">
-          {MODES.map((item) => (
+        {stage ? (
+          <button
+            type="button"
+            className="chart-toggle min-h-[44px] shrink-0 rounded-lg px-3 text-xs font-medium"
+            onClick={() => {
+              setAutoScroll(false);
+              setStageActive(false);
+              window.requestAnimationFrame(() => {
+                document.getElementById(`chart-section-${activeSectionRef.current}`)?.scrollIntoView({
+                  block: "start",
+                  behavior: "auto",
+                });
+              });
+            }}
+          >
+            Keluar panggung
+          </button>
+        ) : (
+          <button
+            type="button"
+            className="min-h-[44px] shrink-0 rounded-lg bg-sky-700 px-3 text-xs font-medium text-white"
+            onClick={() => {
+              setStageActive(true);
+              window.requestAnimationFrame(() => {
+                document.getElementById(`stage-section-${activeSectionRef.current}`)?.scrollIntoView({
+                  block: "start",
+                  behavior: "auto",
+                });
+              });
+            }}
+          >
+            Mode panggung
+          </button>
+        )}
+        <div className="flex min-w-0 flex-1 items-center gap-2 overflow-x-auto">
+          <div className="flex shrink-0 gap-1" role="group" aria-label="Mode tampil">
+            {MODES.map((item) => (
+              <button
+                key={item.value}
+                type="button"
+                onClick={() => setMode(item.value)}
+                aria-pressed={mode === item.value}
+                className="chart-toggle min-h-[44px] shrink-0 rounded-lg px-3 text-xs font-medium"
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+          <div className="flex shrink-0 gap-1" role="group" aria-label="Transpose nada">
             <button
-              key={item.value}
               type="button"
-              onClick={() => setMode(item.value)}
-              aria-pressed={mode === item.value}
-              className="chart-toggle min-h-[44px] shrink-0 rounded-lg px-3 text-xs font-medium"
+              className="chart-toggle min-h-[44px] rounded-lg px-3 text-sm"
+              onClick={() => setOffset(offset - 1)}
+              aria-label="Turunkan setengah nada"
             >
-              {item.label}
+              −½
             </button>
-          ))}
-        </div>
-        <div className="flex shrink-0 gap-1" role="group" aria-label="Transpose nada">
-          <button
-            type="button"
-            className="chart-toggle min-h-[44px] rounded-lg px-3 text-sm"
-            onClick={() => setOffset(offset - 1)}
-            aria-label="Turunkan setengah nada"
-          >
-            −½
-          </button>
-          <button
-            type="button"
-            className="chart-toggle min-h-[44px] rounded-lg px-3 text-sm"
-            onClick={() => setOffset(offset + 1)}
-            aria-label="Naikkan setengah nada"
-          >
-            +½
-          </button>
-          <button
-            type="button"
-            className="chart-toggle min-h-[44px] rounded-lg px-3 text-xs"
-            onClick={resetViewerToC}
-          >
-            Reset nada
-          </button>
-        </div>
+            <button
+              type="button"
+              className="chart-toggle min-h-[44px] rounded-lg px-3 text-sm"
+              onClick={() => setOffset(offset + 1)}
+              aria-label="Naikkan setengah nada"
+            >
+              +½
+            </button>
+            <button
+              type="button"
+              className="chart-toggle min-h-[44px] rounded-lg px-3 text-xs"
+              onClick={resetViewerToC}
+            >
+              Reset nada
+            </button>
+          </div>
         <button
           type="button"
           className="chart-toggle min-h-[44px] shrink-0 rounded-lg px-3 text-xs font-medium"
@@ -586,40 +621,7 @@ export function ChordViewer({
           />
           <span>{scrollSpeed}</span>
         </label>
-        {stage ? (
-          <button
-            type="button"
-            className="chart-toggle min-h-[44px] shrink-0 rounded-lg px-3 text-xs font-medium"
-            onClick={() => {
-              setAutoScroll(false);
-              setStageActive(false);
-              window.requestAnimationFrame(() => {
-                document.getElementById(`chart-section-${activeSectionRef.current}`)?.scrollIntoView({
-                  block: "start",
-                  behavior: "auto",
-                });
-              });
-            }}
-          >
-            Keluar panggung
-          </button>
-        ) : (
-          <button
-            type="button"
-            className="min-h-[44px] shrink-0 rounded-lg bg-sky-700 px-3 text-xs font-medium text-white"
-            onClick={() => {
-              setStageActive(true);
-              window.requestAnimationFrame(() => {
-                document.getElementById(`stage-section-${activeSectionRef.current}`)?.scrollIntoView({
-                  block: "start",
-                  behavior: "auto",
-                });
-              });
-            }}
-          >
-            Mode panggung
-          </button>
-        )}
+        </div>
       </div>
     </div>
   );
@@ -1350,23 +1352,6 @@ export function ChordViewer({
             onCapoMode={chooseCapoMode}
             showKeyControls={false}
             showCapo={false}
-            trailingAction={
-              <button
-                type="button"
-                className="chart-toggle min-h-[44px] rounded-lg px-3 text-sm font-medium"
-                onClick={() => {
-                  setStageActive(true);
-                  window.requestAnimationFrame(() => {
-                    document.getElementById(`stage-section-${activeSectionRef.current}`)?.scrollIntoView({
-                      block: "start",
-                      behavior: "auto",
-                    });
-                  });
-                }}
-              >
-                Mode panggung
-              </button>
-            }
           />
         ) : null}
       </div>
@@ -1375,6 +1360,21 @@ export function ChordViewer({
         className="chart-toolbar sticky z-40 hidden flex-wrap items-center gap-2 rounded-lg border px-2 py-2 sm:flex"
         style={{ top: "var(--app-header-height, 4rem)" }}
       >
+        <button
+          type="button"
+          className="min-h-[44px] shrink-0 rounded-lg bg-sky-700 px-3 text-sm font-medium text-white"
+          onClick={() => {
+            setStageActive(true);
+            window.requestAnimationFrame(() => {
+              document.getElementById(`stage-section-${activeSectionRef.current}`)?.scrollIntoView({
+                block: "start",
+                behavior: "auto",
+              });
+            });
+          }}
+        >
+          Mode panggung
+        </button>
         <button
           type="button"
           className="chart-toggle min-h-[44px] rounded-lg px-3 text-sm font-medium"
@@ -1675,6 +1675,22 @@ export function ChordViewer({
             <button
               type="button"
               className="chart-toggle min-h-[44px] rounded-lg px-3 text-sm"
+              onClick={() => {
+                setAutoScroll(false);
+                setStageActive(false);
+                window.requestAnimationFrame(() => {
+                  document.getElementById(`chart-section-${activeSectionRef.current}`)?.scrollIntoView({
+                    block: "start",
+                    behavior: "auto",
+                  });
+                });
+              }}
+            >
+              Keluar panggung
+            </button>
+            <button
+              type="button"
+              className="chart-toggle min-h-[44px] rounded-lg px-3 text-sm"
               onClick={() => setSimplify((enabled) => !enabled)}
               aria-label="Sederhanakan chord"
               aria-pressed={simplify}
@@ -1702,22 +1718,6 @@ export function ChordViewer({
               Kecepatan
               <input type="range" min={1} max={5} value={scrollSpeed} onChange={(event) => setScrollSpeed(Number(event.target.value))} aria-label="Kecepatan auto-scroll" disabled={reducedMotion} />
             </label>
-            <button
-              type="button"
-              className="chart-toggle min-h-[44px] rounded-lg px-3 text-sm"
-              onClick={() => {
-                setAutoScroll(false);
-                setStageActive(false);
-                window.requestAnimationFrame(() => {
-                  document.getElementById(`chart-section-${activeSectionRef.current}`)?.scrollIntoView({
-                    block: "start",
-                    behavior: "auto",
-                  });
-                });
-              }}
-            >
-              Keluar
-            </button>
           </div>
           <div
             ref={stageScrollRef}

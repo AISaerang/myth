@@ -167,6 +167,7 @@ describe("JianpuASCII parser", () => {
     expect(markup).toContain('data-accidental="sharp"');
     expect(markup).toContain('data-accidental="flat"');
     expect(markup).toContain("jianpu-accidental");
+    expect(markup).toContain("z-[2]");
     expect(markup).not.toContain(">♯<");
     expect(markup).not.toContain(">#4<");
   });

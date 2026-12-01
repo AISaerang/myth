@@ -408,10 +408,10 @@ body {
 
 .jianpu-dot {
   display: block;
-  width: 0.36em;
-  height: 0.36em;
-  min-width: 4px;
-  min-height: 4px;
+  width: 0.18em;
+  height: 0.18em;
+  min-width: 2px;
+  min-height: 2px;
   border-radius: 999px;
   background: currentColor;
 }
@@ -419,25 +419,27 @@ body {
 /* Pita warna tegak lurus arah gradien. "to bottom right" menembus angka sebagai / (naik ke kanan). */
 .jianpu-accidental {
   position: absolute;
-  inset: -8% -5%;
+  inset: -5% auto -5% 50%;
+  width: max(1px, 0.08em);
   z-index: 1;
+  transform: translateX(-50%);
   pointer-events: none;
   background: linear-gradient(
     to bottom right,
-    transparent 36%,
-    currentColor 43%,
-    currentColor 57%,
-    transparent 64%
+    transparent 44%,
+    color-mix(in srgb, currentColor 50%, transparent) 48%,
+    color-mix(in srgb, currentColor 50%, transparent) 52%,
+    transparent 56%
   );
 }
 
 .jianpu-accidental[data-accidental="flat"] {
   background: linear-gradient(
     to bottom left,
-    transparent 36%,
-    currentColor 43%,
-    currentColor 57%,
-    transparent 64%
+    transparent 44%,
+    color-mix(in srgb, currentColor 50%, transparent) 48%,
+    color-mix(in srgb, currentColor 50%, transparent) 52%,
+    transparent 56%
   );
 }
 
